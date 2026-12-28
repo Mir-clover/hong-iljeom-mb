@@ -4213,10 +4213,12 @@ function makeExportCanvas(scale) {
 }
 function saveExportBlob(blob, ext) {
   if (!blob) throw new Error('이미지를 저장하지 못했어요.');
+  const name=`${frameBaseName}_꾸미기.${ext}`;
+  if (window.showSaveSheet && matchMedia('(pointer:coarse)').matches) { window.showSaveSheet(blob, name, ext); $('status').textContent='사진이 완성됐어요! 저장 버튼을 눌러 주세요.'; return; }
   const url=URL.createObjectURL(blob);
-  const a=document.createElement('a'); a.href=url; a.download=`${frameBaseName}_꾸미기.${ext}`;
+  const a=document.createElement('a'); a.href=url; a.download=name;
   document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),5000);
+  setTimeout(()=>URL.revokeObjectURL(url),120000);
   const kb=(blob.size/1024).toFixed(0);
   $('status').textContent=`저장 완료! (${ext.toUpperCase()} · ${kb} KB)`;
 }
@@ -5779,7 +5781,7 @@ if (document.fonts && document.fonts.ready) {
       { t:'편집 도구 접기', at:['#collapseEditPanelFooter'], phone:true, d:'아래쪽 편집 도구를 접어서 화면을 넓게 봐요. 탭을 누르면 다시 열려요.' },
       { t:'PNG 저장', at:['#dlPng'], d:'움직이지 않는 사진으로 저장해요. 화질이 가장 깨끗해요.' },
       { t:'GIF 저장', at:['#dlGif'], d:'움직이는 스티커를 붙였다면 GIF로 저장하세요. PNG로 저장하면 멈춘 사진이 되기 때문에, 저장하기 전에 한 번 더 물어봐요.' },
-      { t:'화질 고르기', at:['#exportQualityModal .mobile-modal-card'], pre:() => byId('dlGif').click(), d:'저장 버튼을 누르면 이 창이 떠요. 원하는 화질을 누르면 바로 저장돼요. 용량이 작아야 하면 기본을 고르세요.' }
+      { t:'화질 고르기', at:['#exportQualityModal .mobile-modal-card'], pre:() => byId('dlGif').click(), d:'저장 버튼을 누르면 이 창이 떠요. 원하는 화질을 누르면 사진이 완성되고, 갤러리에 저장하는 버튼이 나와요. 용량이 작아야 하면 기본을 고르세요.' }
     ]},
     frame: { name:'배경', tab:'frame', steps:[
       { t:'테마', at:['[data-ftheme=green]^.card'], d:'누르면 휴대폰 화면 전체 색이 한 번에 바뀌어요.\n블랙 다크를 고르면 문구 탭에서 기본색을 밝은 색으로 바꿔 주세요.' },
@@ -5952,6 +5954,64 @@ if (document.fonts && document.fonts.ready) {
   window.addEventListener('resize', () => { if (!root.hidden) place(); });
   byId('homeOverlay').addEventListener('click', e => { const b = e.target.closest('[data-guide]'); if (b) start(b.dataset.guide); });
   byId('homeOverlay').addEventListener('keydown', e => { const b = e.target.closest('[data-guide]'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); start(b.dataset.guide); } });
+})();
+</script>
+<!-- ==================== 휴대폰 저장 ==================== -->
+<style>
+.sv { position:fixed; inset:0; z-index:100080; display:flex; align-items:center; justify-content:center; padding:14px; background:rgba(40,14,30,.66); font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif; } .sv[hidden], .sv [hidden] { display:none !important; }
+.sv-card { width:min(100%,380px); max-height:calc(100dvh - 28px); overflow-y:auto; box-sizing:border-box; padding:16px; border:2px solid #f1b3cf; border-radius:18px; background:#fffafd; color:#4d2338; text-align:center; }
+.sv h3 { margin:0 0 10px; font-size:19px; color:#b3165f; } .sv p { margin:10px 0 0; font-size:14.5px; line-height:1.6; word-break:keep-all; }
+.sv button, .sv a.sv-btn { display:block; width:100%; box-sizing:border-box; min-height:48px; margin:10px 0 0; padding:12px; border:1px solid #dfa3bf; border-radius:12px; background:#fff; color:#7a2650; font:700 16px/1.4 'Malgun Gothic','Apple SD Gothic Neo',sans-serif; text-decoration:none; } .sv button.sv-go, .sv a.sv-go { border-color:#a01350; background:#b3165f; color:#fff; } .sv button:active { filter:brightness(.9); }
+.sv img { display:block; max-width:100%; max-height:44dvh; margin:0 auto; border-radius:8px; border:1px solid #f1cfde; pointer-events:auto; }
+.sv img, #mobilePreviewImage { -webkit-touch-callout:default !important; -webkit-user-select:auto !important; user-select:auto !important; pointer-events:auto; }
+.sv .ok { color:#1d6b38; font-weight:700; }
+</style>
+<div class="sv" id="saveSheet" role="dialog" aria-label="사진 저장" hidden><div class="sv-card"><h3>사진이 완성됐어요!</h3><img alt="완성된 사진" id="svImg"><button type="button" class="sv-go" id="svSave">갤러리에 저장</button><button type="button" id="svShare">공유하기 · 카톡으로 보내기</button><p id="svHint" role="status"></p><button type="button" id="svClose">닫기</button></div></div>
+<div class="sv" id="inApp" role="dialog" aria-label="브라우저로 열기 안내" hidden><div class="sv-card"><h3>인터넷 앱으로 열어 주세요</h3><p id="iaText"></p><a class="sv-btn sv-go" id="iaOpen">인터넷 앱으로 열기</a><button type="button" id="iaCopy">링크 복사하기</button><button type="button" id="iaStay">그냥 여기서 볼래요</button></div></div>
+<script>
+(() => {
+  const q = id => document.getElementById(id), ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+  // 카톡·인스타처럼 앱 안에서 열린 화면에서는 사진 저장이 막혀 있는 경우가 많습니다.
+  const kakao = /KAKAOTALK/i.test(ua), line = /\bLine\//i.test(ua);
+  const inApp = kakao || line || /Instagram|FBAN|FBAV|FB_IAB|NAVER\(inapp|DaumApps|everytimeApp|Twitter|; wv\)/i.test(ua) || (ios && !/Safari\//.test(ua));
+
+  let blob = null, name = '', url = '', file = null;
+  const canShare = () => { try { return !!(file && navigator.canShare && navigator.canShare({ files:[file] })); } catch (_) { return false; } };
+  const hint = (text, ok) => { q('svHint').textContent = text; q('svHint').classList.toggle('ok', !!ok); };
+  const LONG = "위 사진을 꾹 눌러서 '이미지 저장'이나 '이미지 다운로드'를 골라도 돼요.";
+  window.showSaveSheet = (b, n, ext) => {
+    if (url) URL.revokeObjectURL(url);
+    blob = b; name = n; url = URL.createObjectURL(b); file = null; try { file = new File([b], n, { type:b.type }); } catch (_) {}
+    q('svImg').src = url; q('svShare').hidden = ios || !canShare();
+    hint(ios && canShare() ? "버튼을 누르고 '이미지 저장'을 고르면 사진 앱에 들어가요." : LONG); q('saveSheet').hidden = false; q('svSave').focus({ preventScroll:true });
+  };
+  function download() { const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); }
+  async function share() { try { await navigator.share({ files:[file] }); return true; } catch (e) { return e && e.name === 'AbortError' ? null : false; } }
+  q('svSave').addEventListener('click', async () => {
+    // 아이폰은 공유 창의 '이미지 저장'으로, 안드로이드는 내려받기로 갤러리에 들어갑니다.
+    if (ios && canShare()) { const r = await share(); hint(r === false ? '저장 창을 열지 못했어요. ' + LONG : LONG); return; }
+    download(); hint(android ? "저장했어요! 갤러리의 'Download(다운로드)' 앨범을 봐 주세요. 없으면 " + LONG : '저장했어요! 안 보이면 ' + LONG, true);
+  });
+  q('svShare').addEventListener('click', async () => { if (await share() === false) hint('공유 창을 열지 못했어요. ' + LONG); });
+  q('svClose').addEventListener('click', () => { q('saveSheet').hidden = true; });
+  q('saveSheet').addEventListener('click', e => { if (e.target === q('saveSheet')) q('saveSheet').hidden = true; });
+
+  if (inApp) {
+    const here = location.href.split('#')[0], open = q('iaOpen');
+    q('iaText').textContent = '지금은 다른 앱 안에서 열린 화면이라 꾸민 사진이 저장되지 않을 수 있어요. 꾸미기 전에 크롬이나 사파리 같은 인터넷 앱으로 열어 주세요.';
+    if (kakao) open.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(here);
+    else if (line) open.href = here + (here.includes('?') ? '&' : '?') + 'openExternalBrowser=1';
+    else if (android) open.href = 'intent://' + here.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
+    else { open.hidden = true; q('iaCopy').classList.add("sv-go"); q('iaText').textContent += " 아래에서 링크를 복사해 사파리에 붙여 넣거나, 화면 메뉴에서 'Safari로 열기'를 눌러 주세요."; }
+    q('iaCopy').addEventListener('click', async () => {
+      let ok = false; try { await navigator.clipboard.writeText(here); ok = true; } catch (_) { const t = document.createElement('textarea'); t.value = here; document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch (_) {} t.remove(); }
+      q('iaCopy').textContent = ok ? '복사했어요! 인터넷 앱에 붙여 넣어 주세요' : here;
+    });
+    q('iaStay').addEventListener('click', () => { q('inApp').hidden = true; });
+    q('inApp').hidden = false;
+  }
+  window.addEventListener('keydown', e => { if (!q('saveSheet').hidden || !q('inApp').hidden) { e.stopImmediatePropagation(); if (e.key === 'Escape') q('saveSheet').hidden = true; } }, true);
 })();
 </script>
 </body>
