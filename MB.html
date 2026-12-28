@@ -5568,7 +5568,15 @@ if (document.fonts && document.fonts.ready) {
   .gbn-list { flex:1; min-height:0; margin:10px; padding:2px 26px 14px; overflow-y:auto; overscroll-behavior:contain; border:1px solid #9a9ca6; border-radius:7px; background:#fff; outline:none; }
   .gbn-one { padding:14px 2px 15px; border-bottom:1px dashed #c5cbe0; } .gbn-one:last-child { border-bottom:0; } .gbn-one h3 { margin:0; color:#1f4fb4; font-size:15.5px; line-height:1.4; overflow-wrap:anywhere; } .gbn-one .gb-date { display:block; margin-top:2px; } .gbn-one .gb-text { margin-top:8px; word-break:keep-all; }
   .gbn-act { display:flex; gap:6px; margin-top:9px; } #guestbook .gbn-act .gb-btn { min-height:32px; padding:0 14px; font-size:13px; } #guestbook .gbn-new { flex:none; margin:0 10px 10px; }
-  #gbNoteText { height:220px; }
+  #gbNoteText { height:170px; }
+  .gbn-md .gbn-big { font-size:1.3em; font-weight:700; line-height:1.4; } .gbn-md .gbn-li { padding-left:1em; text-indent:-.85em; } .gbn-md b { font-weight:700; } .gbn-md mark { padding:1px 3px; border-radius:3px; background:#ffe94d; color:inherit; } .gbn-md .gbn-gap { height:.8em; }
+  .gbn-one.fold .gbn-body { position:relative; max-height:4.6em; overflow:hidden; font-size:14px; } .gbn-one.fold .gbn-body::after { content:''; position:absolute; inset:auto 0 0; height:2.2em; background:linear-gradient(#fff0,#fff); }
+  #guestbook .gbn-more { display:block; min-height:32px; margin-top:7px; padding:0 13px; border:1px solid #9db4e6; border-radius:7px; background:#eef4ff; color:#1f4fb4; font-size:13px; font-weight:700; }
+  .gbn-tool { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; } #guestbook .gbn-tool button { min-height:34px; padding:0 12px; border:1px solid #a7a9b6; border-radius:6px; background:#fff; color:#1b1b26; font-size:13.5px; } .gbn-tool mark { padding:1px 4px; background:#ffe94d; color:inherit; }
+  .gbn-view { max-height:200px; overflow-y:auto; margin:0 0 10px; padding:8px 11px; border:1px dashed #a7a9b6; border-radius:6px; background:#fff; color:#1b1b26; font-size:14px; line-height:1.45; overflow-wrap:anywhere; word-break:keep-all; } .gbn-view:empty { display:none; }
+  .gbn-pics { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; } .gbn-pics .gb-pic { flex:0 1 auto; }
+  .gbn-shots { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px; } .gbn-shots:empty { display:none; } #guestbook .gbn-shots button { position:relative; width:62px; height:62px; min-height:0; padding:0; border:1px solid #8b8d98; border-radius:6px; background:#e9ecf6; } .gbn-shots img { display:block; width:100%; height:100%; object-fit:cover; border-radius:5px; } .gbn-shots button::after { content:'×'; position:absolute; top:-6px; right:-6px; width:19px; height:19px; border-radius:50%; background:#b3261e; color:#fff; font:700 14px/19px sans-serif; }
+  .gb-tonote { margin-left:auto; flex:none; padding:2px 7px; min-height:22px; border:1px solid #9db4e6; border-radius:4px; background:#eef4ff; color:#1f4fb4; font-size:11px; } .gb-tonote + .gb-del { margin-left:0; }
   .gb-snd { margin-top:8px; padding-top:8px; border-top:1px dashed currentColor; font-weight:700; }
 </style>
 <div id="guestbook" role="dialog" aria-label="방명록" hidden>
@@ -5606,7 +5614,7 @@ if (document.fonts && document.fonts.ready) {
     <div class="gb-foot"><span class="gb-msg" id="gbMsg" role="alert"></span><button type="button" class="gb-btn" data-gb="shut">취소</button><button type="submit" class="gb-btn ok">남기기</button></div>
   </form></div>
   <div class="gb-shade" id="gbSoon" hidden><div class="gb-dialog" role="alertdialog" aria-label="알림" style="width:min(100%,300px)"><div class="gb-title"><span id="gbSoonTitle">홈피</span><button type="button" class="gb-x" data-gb="shut" aria-label="창 닫기">✕</button></div><div class="gb-body" id="gbSoonText" style="font-size:14px;line-height:1.6;word-break:keep-all"></div><div class="gb-foot" style="justify-content:flex-end"><button type="button" class="gb-btn ok" data-gb="shut">확인</button></div></div></div>
-  <div class="gb-shade" id="gbNote" hidden><form class="gb-dialog gb-form" role="dialog" aria-label="공지 쓰기" autocomplete="off"><div class="gb-title"><span id="gbNoteHead">새 공지</span><button type="button" class="gb-x" data-gb="shut" aria-label="창 닫기">✕</button></div><div class="gb-body"><label for="gbNoteTitle">제목</label><input id="gbNoteTitle" maxlength="40" placeholder="40자까지"><label for="gbNoteText">내용</label><textarea id="gbNoteText" maxlength="1500" placeholder="공지 내용을 적어 주세요"></textarea><div class="gb-len" id="gbNoteLen">0/1500</div></div><div class="gb-foot"><span class="gb-msg" id="gbNoteMsg" role="alert"></span><button type="button" class="gb-btn" data-gb="shut">취소</button><button type="submit" class="gb-btn ok">올리기</button></div></form></div>
+  <div class="gb-shade" id="gbNote" hidden><form class="gb-dialog gb-form" role="dialog" aria-label="공지 쓰기" autocomplete="off"><div class="gb-title"><span id="gbNoteHead">새 공지</span><button type="button" class="gb-x" data-gb="shut" aria-label="창 닫기">✕</button></div><div class="gb-body"><label for="gbNoteTitle">제목</label><input id="gbNoteTitle" maxlength="40" placeholder="40자까지"><label for="gbNoteText">내용</label><div class="gbn-tool" role="group" aria-label="글씨 꾸미기"><button type="button" data-md="b"><b>굵게</b></button><button type="button" data-md="m"><mark>형광펜</mark></button><button type="button" data-md="h">큰 글씨</button><button type="button" data-md="l">• 목록</button></div><textarea id="gbNoteText" maxlength="1500" placeholder="공지 내용을 적어 주세요"></textarea><div class="gb-len" id="gbNoteLen">0/1500</div><span class="gb-lab" id="gbNoteViewLab">이렇게 보여요</span><div class="gbn-view gbn-md" id="gbNoteView"></div><span class="gb-lab">사진</span><div class="gbn-shots" id="gbNoteShots"></div><div class="gb-photo"><button type="button" class="gb-btn" id="gbNoteAdd">사진 넣기</button><span id="gbNoteShotTxt"></span><input type="file" id="gbNoteFile" accept="image/*" multiple hidden></div></div><div class="gb-foot"><span class="gb-msg" id="gbNoteMsg" role="alert"></span><button type="button" class="gb-btn" data-gb="shut">취소</button><button type="submit" class="gb-btn ok">올리기</button></div></form></div>
   <div class="gb-shade" id="gbNoteDel" hidden><div class="gb-dialog" role="alertdialog" aria-label="공지 삭제" style="width:min(100%,290px)"><div class="gb-title"><span>공지 삭제</span></div><div class="gb-body" style="font-size:14px;line-height:1.6">이 공지를 지울까요?<br>지우면 되돌릴 수 없어요.</div><div class="gb-foot" style="justify-content:flex-end"><button type="button" class="gb-btn" data-gb="shut">취소</button><button type="button" class="gb-btn ok" data-gb="noteerase">지우기</button></div></div></div>
   <div class="gb-shade" id="gbSure" hidden><div class="gb-dialog" role="alertdialog" aria-label="올리기 전에 확인" style="width:min(100%,330px)"><div class="gb-title"><span>올리기 전에 확인!</span></div><div class="gb-body gb-sure"><img id="gbSurePic" alt="올릴 사진" hidden><p>여기는 <b>모두가 볼 수 있는 게시판</b>이에요.</p><p>한번 올리면 <b>수정도 삭제도 할 수 없어요.</b></p><p id="gbSureFace">사진도 같이 올라가요. 내 얼굴이나 다른 사람 얼굴이 나온 사진은 아닌지 꼭 봐 주세요!</p><p>이대로 올리시겠습니까?</p></div><div class="gb-foot" style="justify-content:flex-end"><button type="button" class="gb-btn" data-gb="no" id="gbNo">아니오</button><button type="button" class="gb-btn ok" data-gb="yes">예</button></div></div></div>
   <div class="gb-shade" id="gbBig" role="dialog" aria-label="사진 크게 보기" hidden><img id="gbBigImg" alt="방명록 사진"><button type="button" class="gb-x" data-gb="shut" aria-label="사진 닫기">✕</button></div>
@@ -5629,6 +5637,7 @@ if (document.fonts && document.fonts.ready) {
   const COLORS = [['검정','#1b1b26'],['핑크','#d81b72'],['빨강','#c62828'],['주황','#b85400'],['초록','#1f7a3a'],['파랑','#1f5fd0'],['보라','#7a3cc2'],['회색','#666b7d']];
   const FONTS = [['기본',"'Malgun Gothic','Apple SD Gothic Neo',sans-serif"],['도트',"'Galmuri11','DungGeunMo',sans-serif"],['둥근',"'Jua','Malgun Gothic',sans-serif"],['손글씨',"'Gaegu','Nanum Pen Script',cursive"]];
   const MAX_STK = 4;
+  const MAX_NPIC = 5;   // 공지 하나에 넣을 수 있는 사진 수
   const LIKES = [['heart','❤️','','하트'],['up','👍','','추천'],['star','⭐','','별']];   // 저장 이름, 그림, 앞말, 읽는 이름
   // 모든 방명록 맨 위에 고정되는 공지
   const NOTICE = '모두가 볼 수 있는 방명록이에여! 계정은 안 보이고 직접 적은 닉네임만 보여여~\n한번 남긴 글이랑 사진은 직접 못 지우니까 개인정보랑 얼굴 나온 사진은 조심하구여 ^^';
@@ -5701,8 +5710,18 @@ if (document.fonts && document.fonts.ready) {
         b.update(post, { [k]: F.increment(on ? 1 : -1) }); await b.commit();
       },
       async notes() { await ready; const s = await F.getDocs(F.query(F.collection(db, 'notices'), F.orderBy('at', 'desc'), F.limit(50))); return s.docs.map(d => { const v = d.data(); return { ...v, id: d.id, at: v.at.toMillis() }; }); },
-      async saveNote(id, v) { await ready; const c = F.collection(db, 'notices'); await F.setDoc(id ? F.doc(db, 'notices', id) : F.doc(c), { title: v.title, text: v.text, at: v.at ? F.Timestamp.fromMillis(v.at) : F.serverTimestamp() }); },
-      async dropNote(id) { await ready; if (id === 'base') await F.setDoc(F.doc(db, 'notices', 'base'), { title: '', text: '', at: F.serverTimestamp() }); else await F.deleteDoc(F.doc(db, 'notices', id)); },
+      // 공지 사진은 '이름:가로:세로'로 적어 두고, 사진 자체는 noticePhotos에 따로 둡니다.
+      async saveNote(id, v, gone) {
+        await ready; const b = F.writeBatch(db), at = v.at ? F.Timestamp.fromMillis(v.at) : F.serverTimestamp(), photos = [];
+        for (const p of v.pics) {
+          if (p.id) { photos.push(`${p.id}:${p.w}:${p.h}`); continue; }
+          const r = F.doc(F.collection(db, 'noticePhotos')); b.set(r, { data: F.Bytes.fromUint8Array(new Uint8Array(await p.blob.arrayBuffer())), at: F.serverTimestamp() }); photos.push(`${r.id}:${p.w}:${p.h}`);
+        }
+        gone.forEach(g => b.delete(F.doc(db, 'noticePhotos', g)));
+        b.set(id ? F.doc(db, 'notices', id) : F.doc(F.collection(db, 'notices')), { title: v.title, text: v.text, at, ...(photos.length ? { photos } : {}) }); await b.commit();
+      },
+      async notePhoto(id) { await ready; const d = await F.getDoc(F.doc(db, 'noticePhotos', id)); return d.exists() ? new Blob([d.data().data.toUint8Array()], { type: 'image/jpeg' }) : null; },
+      async dropNote(id, gone) { await ready; const b = F.writeBatch(db), n = F.doc(db, 'notices', id); if (id === 'base') b.set(n, { title: '', text: '', at: F.serverTimestamp() }); else b.delete(n); gone.forEach(g => b.delete(F.doc(db, 'noticePhotos', g))); await b.commit(); },
       async remove(who, id) { await ready; const b = F.writeBatch(db); b.delete(F.doc(db, 'boards', who, 'posts', id)); b.delete(photoRef(who, id)); await b.commit(); },
       async visits() {
         const day = kday(), KEY = 'mdeco_visit_day'; let seen = '';
@@ -5768,18 +5787,20 @@ if (document.fonts && document.fonts.ready) {
   // 올라온 사진: 화면 가까이 왔을 때 불러옵니다.
   const shown = new Map(), jobs = new WeakMap();
   const eye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { eye.unobserve(e.target); jobs.get(e.target)?.(); } }), { root: board, rootMargin: '300px 0px' });
-  function picEl(p) {
-    const [w, h] = p.photo.map(n => Math.min(4000, Math.max(1, Number(n) || 1))), who = PEOPLE[cur].id, b = mk('button', 'gb-pic'), s = mk('span', '', '사진 불러오는 중...');
+  const eyeN = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { eyeN.unobserve(e.target); jobs.get(e.target)?.(); } }), { root: q('gbnList'), rootMargin: '300px 0px' });
+  const picEl = p => { const who = PEOPLE[cur].id; return picBox(p.id, p.photo, `${p.nick}님이 올린 사진`, () => store.photo(who, p.id), eye); };
+  function picBox(id, size, alt, fetchPic, watch) {
+    const [w, h] = size.map(n => Math.min(4000, Math.max(1, Number(n) || 1))), b = mk('button', 'gb-pic'), s = mk('span', '', '사진 불러오는 중...');
     b.type = 'button'; b.setAttribute('aria-label', '사진 크게 보기'); b.style.aspectRatio = `${w} / ${h}`; b.style.setProperty('--w', Math.round(Math.min(300, 320 * w / h)) + 'px'); b.append(s);
     const get = async () => {
       s.textContent = '사진 불러오는 중...';
       try {
-        if (!shown.has(p.id)) { const f = await store.photo(who, p.id); if (!f) { s.textContent = '사진이 없어요.'; return; } shown.set(p.id, URL.createObjectURL(f)); }
-        const im = mk('img'); im.alt = `${p.nick}님이 올린 사진`; im.onerror = () => { im.remove(); b.append(s); s.textContent = '볼 수 없는 사진이에요.'; }; im.src = shown.get(p.id); b.replaceChildren(im);
+        if (!shown.has(id)) { const f = await fetchPic(); if (!f) { s.textContent = '사진이 없어요.'; return; } shown.set(id, URL.createObjectURL(f)); }
+        const im = mk('img'); im.alt = alt; im.onerror = () => { im.remove(); b.append(s); s.textContent = '볼 수 없는 사진이에요.'; }; im.src = shown.get(id); b.replaceChildren(im);
       } catch (_) { s.textContent = '눌러서 다시 불러오기'; }
     };
-    b.addEventListener('click', () => { if (b.querySelector('img')) { q('gbBigImg').src = shown.get(p.id); q('gbBigImg').alt = `${p.nick}님이 올린 사진`; q('gbBig').hidden = false; } else get(); });
-    jobs.set(b, get); eye.observe(b); return b;
+    b.addEventListener('click', () => { if (b.querySelector('img')) { q('gbBigImg').src = shown.get(id); q('gbBigImg').alt = alt; q('gbBig').hidden = false; } else get(); });
+    jobs.set(b, get); watch.observe(b); return b;
   }
   // 하트·추천·별: 내가 누른 것은 이 기기에 기억해 둡니다.
   const LKEY = 'mdeco_likes_v1'; let mineL = new Set();
@@ -5803,6 +5824,15 @@ if (document.fonts && document.fonts.ready) {
   function postEl(p) {
     const el = mk('article', 'gb-post'), head = mk('div', 'gb-head');
     head.append(mk('span', 'gb-nick', p.nick), mk('span', 'gb-date', when(p.at)));
+    if (store.online && store.isAdmin() && Array.isArray(p.photo)) {
+      const who = PEOPLE[cur].id, c = mk('button', 'gb-tonote', '공지에 넣기'); c.type = 'button';
+      c.addEventListener('click', async () => {
+        c.disabled = true; c.textContent = '가져오는 중...';
+        try { const blob = await store.photo(who, p.id); if (!blob) throw new Error(); editNote(null); notePics = [{ blob, w: p.photo[0], h: p.photo[1], url: URL.createObjectURL(blob) }]; drawShots(); q('gbNoteText').value = `${p.nick}님의 스티커샷이에여~`; noteLen(); }
+        catch (_) { notice('공지', '사진을 가져오지 못했어요. 다시 눌러 주세요.'); } finally { c.disabled = false; c.textContent = '공지에 넣기'; }
+      });
+      head.append(c);
+    }
     if (store.canDelete()) { const d = mk('button', 'gb-del', '삭제'); d.type = 'button'; d.addEventListener('click', () => { eraseId = p.id; open('gbConfirm'); }); head.append(d); }
     el.append(head);
     if (p.text) { const t = mk('div', 'gb-text', p.text); t.style.color = COLORS.some(c => c[1] === p.color) ? p.color : COLORS[0][1]; t.style.fontFamily = (FONTS[p.font] || FONTS[0])[1]; el.append(t); }
@@ -5828,19 +5858,75 @@ if (document.fonts && document.fonts.ready) {
     if (no !== noteNo) return;
     const ok = store.online && store.isAdmin(), saved = all.find(n => n.id === 'base'), rest = all.filter(n => n.id !== 'base'), last = saved ? (saved.text ? saved : null) : BASE_NOTE; if (last) rest.push(last);
     q('gbnNew').hidden = !ok;
-    list.replaceChildren(...(rest.length ? rest.map(n => {
-      const el = mk('article', 'gbn-one'); el.append(mk('h3', '', n.title)); if (n.at) el.append(mk('span', 'gb-date', when(n.at))); el.append(mk('div', 'gb-text', n.text));
+    list.replaceChildren(...(rest.length ? rest.map((n, at) => {
+      const el = mk('article', 'gbn-one'); el.append(mk('h3', '', n.title)); if (n.at) el.append(mk('span', 'gb-date', when(n.at))); const body = mk('div', 'gbn-body'), tx = mk('div', 'gb-text gbn-md'); tx.style.whiteSpace = 'normal'; mdInto(tx, n.text); body.append(tx); el.append(body);
+      const ps = parsePics(n); if (ps.length) { const g = mk('div', 'gbn-pics'); ps.forEach((x, i) => g.append(picBox('n' + x.id, [x.w, x.h], `${n.title} 사진 ${i + 1}`, () => store.notePhoto(x.id), eyeN))); body.append(g); }
+      // 맨 위 최신 공지는 다 펼쳐 두고, 지난 공지 중 긴 것만 접습니다.
+      if (at > 0 && (ps.length || n.text.length > 90 || n.text.split('\n').length > 3)) {
+        const m = mk('button', 'gbn-more'); m.type = 'button'; const set = o => { el.classList.toggle('fold', !o); m.textContent = o ? '접기 ▲' : (ps.length ? `자세히 보기 (사진 ${ps.length}장) ▼` : '자세히 보기 ▼'); m.setAttribute('aria-expanded', o); };
+        m.addEventListener('click', () => { const o = el.classList.contains('fold'); set(o); if (!o) el.scrollIntoView({ block:'nearest' }); }); set(openNotes.has(n.id)); m.addEventListener('click', () => { if (el.classList.contains('fold')) openNotes.delete(n.id); else openNotes.add(n.id); }); el.append(m);
+      }
       if (ok) { const a = mk('div', 'gbn-act'), e = mk('button', 'gb-btn', '수정'), d = mk('button', 'gb-btn', '삭제'); e.type = d.type = 'button'; e.addEventListener('click', () => editNote(n)); d.addEventListener('click', () => { noteNow = n; open('gbNoteDel'); }); a.append(e, d); el.append(a); }
       return el;
     }) : [mk('div', 'gb-empty', '아직 공지가 없어요.')])); list.scrollTop = 0;
   }
-  const noteLen = () => { q('gbNoteLen').textContent = `${q('gbNoteText').value.length}/1500`; };
-  function editNote(n) { noteNow = n; q('gbNoteHead').textContent = n ? '공지 수정' : '새 공지'; q('gbNoteTitle').value = n ? n.title : ''; q('gbNoteText').value = n ? n.text : ''; q('gbNoteMsg').textContent = ''; noteLen(); open('gbNote'); }
+  const openNotes = new Set();
+  // 간단한 마크다운: **굵게**, ==형광펜==, # 큰 글씨, - 목록
+  function mdLine(el, s) {
+    s.split(/(\*\*.+?\*\*|==.+?==)/).forEach(t => {
+      const m = /^(\*\*|==)([^]+)\1$/.exec(t); if (!m) { if (t) el.append(t); return; }
+      const e = mk(m[1] === '**' ? 'b' : 'mark'); mdLine(e, m[2]); el.append(e);
+    });
+  }
+  function mdInto(box, text) {
+    box.replaceChildren(...(text ? text.split('\n') : []).map(l => {
+      if (!l.trim()) return mk('div', 'gbn-gap');
+      const h = /^#{1,3}\s+(.+)/.exec(l), li = /^[-*]\s+(.+)/.exec(l), d = mk('div', h ? 'gbn-big' : li ? 'gbn-li' : ''); if (li) d.append('• '); mdLine(d, (h || li)?.[1] ?? l); return d;
+    }));
+  }
+  // 버튼: 고른 글씨를 감싸고, 고른 게 없으면 커서 자리에 넣습니다.
+  q('gbNote').querySelectorAll('[data-md]').forEach(b => {
+    b.addEventListener('pointerdown', e => e.preventDefault());
+    b.addEventListener('click', () => {
+      const t = q('gbNoteText'), k = b.dataset.md, v = t.value; let s = t.selectionStart, e = t.selectionEnd, out, a, z;
+      if (k === 'b' || k === 'm') {
+        const w = k === 'b' ? '**' : '=='; while (s < e && /\s/.test(v[s])) s++; while (e > s && /\s/.test(v[e - 1])) e--;
+        if (v.slice(s - 2, s) === w && v.slice(e, e + 2) === w && e > s) { out = v.slice(0, s - 2) + v.slice(s, e) + v.slice(e + 2); a = s - 2; z = e - 2; }
+        else { const mid = v.slice(s, e) || (k === 'b' ? '굵은 글씨' : '강조할 글씨'); out = v.slice(0, s) + mid.split('\n').map(x => x.trim() ? w + x + w : x).join('\n') + v.slice(e); a = s + 2; z = out.length - (v.length - e) - 2; }
+      } else {
+        const p = k === 'h' ? '# ' : '- ', from = v.lastIndexOf('\n', s - 1) + 1; let to = v.indexOf('\n', Math.max(from, e - (e > s && v[e - 1] === '\n' ? 1 : 0))); if (to < 0) to = v.length;
+        const L = v.slice(from, to).split('\n'), had = L.every(x => x.startsWith(p)), nu = L.map(x => had ? x.slice(2) : p + x.replace(/^(#{1,3}|-)\s+/, '')).join('\n'); out = v.slice(0, from) + nu + v.slice(to); a = z = from + nu.length;
+      }
+      if (out.length > 1500) { q('gbNoteMsg').textContent = '1500자를 넘어서 더 넣을 수 없어요.'; return; }
+      t.value = out; t.focus({ preventScroll:true }); t.setSelectionRange(a, z); noteLen();
+    });
+  });
+  const parsePics = n => (Array.isArray(n?.photos) ? n.photos : []).slice(0, MAX_NPIC).map(s => { const [id, w, h] = String(s).split(':'); return { id, w: +w, h: +h }; }).filter(x => /^[\w-]+$/.test(x.id) && x.w > 0 && x.h > 0);
+  let notePics = [];
+  function drawShots() {
+    q('gbNoteShots').replaceChildren(...notePics.map((x, i) => {
+      const b = mk('button'), im = mk('img'); b.type = 'button'; b.setAttribute('aria-label', `사진 ${i + 1} 빼기`); im.alt = ''; b.append(im);
+      if (x.url) im.src = x.url; else { const k = 'n' + x.id, put = () => { im.src = x.url = shown.get(k); }; if (shown.has(k)) put(); else store.notePhoto(x.id).then(f => { if (f) { shown.set(k, URL.createObjectURL(f)); put(); } }).catch(() => {}); }
+      b.addEventListener('click', () => { notePics.splice(i, 1); drawShots(); }); return b;
+    }));
+    q('gbNoteAdd').disabled = notePics.length >= MAX_NPIC; q('gbNoteShotTxt').textContent = notePics.length ? `${notePics.length}/${MAX_NPIC}장. 사진을 누르면 빠져요.` : `${MAX_NPIC}장까지 넣을 수 있어요.`;
+  }
+  q('gbNoteAdd').addEventListener('click', () => q('gbNoteFile').click());
+  q('gbNoteFile').addEventListener('change', async () => {
+    const fs = [...q('gbNoteFile').files]; q('gbNoteFile').value = ''; q('gbNoteMsg').textContent = ''; const mine = notePics; let bad = 0;
+    q('gbNoteShotTxt').textContent = '사진 준비 중...';
+    for (const f of fs.slice(0, MAX_NPIC - mine.length)) { try { mine.push(await shrink(f)); } catch (_) { bad++; } }
+    if (mine !== notePics) return; drawShots();
+    if (bad) q('gbNoteMsg').textContent = '넣을 수 없는 사진이 있어요.'; else if (fs.length && notePics.length >= MAX_NPIC) q('gbNoteMsg').textContent = '';
+  });
+  const noteLen = () => { const v = q('gbNoteText').value; q('gbNoteLen').textContent = `${v.length}/1500`; mdInto(q('gbNoteView'), v); q('gbNoteViewLab').hidden = !v; };
+  function editNote(n) { noteNow = n; q('gbNoteHead').textContent = n ? '공지 수정' : '새 공지'; q('gbNoteTitle').value = n ? n.title : ''; q('gbNoteText').value = n ? n.text : ''; q('gbNoteMsg').textContent = ''; notePics = parsePics(n); drawShots(); noteLen(); open('gbNote'); }
   q('gbNoteText').addEventListener('input', noteLen);
   q('gbNote').querySelector('form').addEventListener('submit', async e => {
     e.preventDefault(); const title = q('gbNoteTitle').value.trim(), text = q('gbNoteText').value.trim(), ok = e.target.querySelector('[type=submit]'); if (ok.disabled) return;
     if (!title || !text) { q('gbNoteMsg').textContent = '제목과 내용을 모두 적어 주세요.'; return; }
-    ok.disabled = true; try { await store.saveNote(noteNow?.id, { title, text, at: noteNow?.at }); shut(); await loadNotes(); } catch (err) { q('gbNoteMsg').textContent = why('올리지 못했어요.', err); } finally { ok.disabled = false; }
+    const keep = notePics.map(x => x.id), gone = parsePics(noteNow).map(x => x.id).filter(id => !keep.includes(id));
+    ok.disabled = true; ok.textContent = '올리는 중...'; try { await store.saveNote(noteNow?.id, { title, text, at: noteNow?.at, pics: notePics }, gone); shut(); if (!onNotice) showNotice(); await loadNotes(); } catch (err) { q('gbNoteMsg').textContent = why('올리지 못했어요.', err); } finally { ok.disabled = false; ok.textContent = '올리기'; }
   });
   function showNotice(dir) {
     onNotice = true; q('gbNotice').hidden = false; slide(dir); layout(); loadNotes();
@@ -5976,7 +6062,7 @@ if (document.fonts && document.fonts.ready) {
     else if (a === 'close') leave(); else if (a === 'shut') shut();
     else if (a === 'prev') turn(-1); else if (a === 'next') turn(1);
     else if (a === 'note') editNote(null);
-    else if (a === 'noteerase') { const n = noteNow; shut(); try { await store.dropNote(n.id); } catch (_) { notice('공지', '지우지 못했어요. 관리자로 로그인했는지 확인해 주세요.'); } loadNotes(); }
+    else if (a === 'noteerase') { const n = noteNow; shut(); try { await store.dropNote(n.id, parsePics(n).map(x => x.id)); } catch (_) { notice('공지', '지우지 못했어요. 관리자로 로그인했는지 확인해 주세요.'); } loadNotes(); }
     else if (a === 'friends') friends(); else if (a === 'write') write();
     else if (a === 'up' || a === 'down') board.scrollBy({ top: (a === 'up' ? -1 : 1) * board.clientHeight * .6, behavior: 'smooth' });
     else if (a === 'home') { const h = PEOPLE[cur].homepage; if (/^https:\/\//.test(h)) window.open(h, '_blank', 'noopener'); else openHompy(cur, i => { if (i !== cur) show(i); }); }
